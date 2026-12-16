@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trusta Medical Center | Aesthetic & Wellness Clinic in Downtown Dubai</title>
+<meta name="description" content="Personalised aesthetics, dermatology, plastic surgery, wellness, women's health, dental and more at Trusta Medical Center in Downtown Dubai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2050; --muted:#5a5e88; --brand:#3e48d8; --brand-2:#2f38b5;
+  --mint:#a6f5d9; --mint-2:#7fe8c4; --bg:#F8F8FE; --surface:#ffffff;
+  --soft:#e9ecfc; --line:#e2e5f5; --foot:#1e2473; --shadow:0 18px 40px -26px rgba(28,33,80,.35);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#eef0ff; --muted:#aab0da; --brand:oklch(47% .22 273); --brand-2:oklch(36% .195 273);
+    --mint:#7fe3c3; --mint-2:#5cc9a8; --bg:oklch(98% .008 286); --surface:#171d45;
+    --soft:#1f2655; --line:#2a3168; --foot:#090c24; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#eef0ff; --muted:#aab0da; --brand:oklch(47% .22 273); --brand-2:oklch(36% .195 273);
+  --mint:#7fe3c3; --mint-2:#5cc9a8; --bg:oklch(98% .008 286); --surface:#171d45;
+  --soft:#1f2655; --line:#2a3168; --foot:#090c24; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:800;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,4.6vw,3.5rem)}
+h2{font-size:clamp(1.7rem,3.2vw,2.3rem);color:var(--brand-2);margin-bottom:.5rem}
+h3{font-size:1.2rem;margin-bottom:.4rem}
+p{color:var(--muted)}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:80px 0}
+.eyebrow{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:800;margin-bottom:10px}
+.head{margin-bottom:36px}
+.head p.lead{margin-top:10px;max-width:620px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;transition:transform .15s,box-shadow .2s;border:1.5px solid transparent;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -14px rgba(28,33,80,.6)}
+.btn-mint{background:linear-gradient(90deg,var(--mint),var(--mint-2));color:#0f2a3c}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-white{background:#fff;color:var(--brand-2)}
+.btn-outline{border-color:var(--brand);color:var(--brand);background:transparent}
+.btn-sm{padding:8px 16px;font-size:.85rem}
+
+/* top bar */
+.topbar{background:#ffffff;border-bottom:1px solid oklch(88% .035 281);font-size:.85rem;color:var(--muted)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;height:44px}
+.topbar a{text-decoration:none;color:var(--muted)}
+.topbar a:hover{color:var(--brand)}
+.copy{background:none;border:0;cursor:pointer;color:var(--muted);width:28px;height:28px;margin-left:4px;border-radius:50%;vertical-align:middle;display:inline-flex;align-items:center;justify-content:center;padding:0}.copy:hover{color:var(--brand);background:#F8F8FE}.copy.ok{color:#14806a}
+.pill-mint{display:inline-block;background:var(--mint);color:#0f2a3c;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:#F2F3FD;border-bottom:1px solid oklch(88% .035 281)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.brand{font-weight:800;font-size:1.3rem;text-decoration:none;color:oklch(47% .22 273)}
+.brand small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:oklch(47% .22 273)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;color:oklch(47% .22 273);font-weight:600;font-size:.95rem}
+.nav ul a:hover{color:var(--brand)}
+
+/* hero */
+.hero{padding:28px 0 0}
+.hero-panel{background:linear-gradient(120deg,#4656e8 0%,#3441c9 55%,#262f9c 100%);border-radius:30px;padding:64px 56px;color:#fff;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+.hero-panel::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.06)}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+.hero h1{color:#fff}
+.hero .lead{margin:18px 0 28px;color:rgba(255,255,255,.88);font-size:1.1rem;max-width:520px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{display:flex;align-items:center;gap:10px;margin-top:22px;color:#fff;font-weight:700;font-size:.95rem}.hero-note-ic{width:26px;height:26px;border-radius:50%;background:var(--mint);display:grid;place-items:center;flex:none}
+.hero ul{list-style:none;margin-top:26px;display:grid;gap:8px;color:rgba(255,255,255,.92);font-weight:600;font-size:.95rem}
+.hero li::before{content:"✓ ";color:var(--mint);font-weight:800}
+.photo{position:relative;aspect-ratio:4/4.2;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:700;text-align:center;padding:20px}
+.float-card{position:absolute;left:-28px;bottom:28px;background:#fff;color:var(--ink);border-radius:20px;padding:22px 24px;width:270px;box-shadow:0 24px 50px -22px rgba(10,15,60,.55)}
+.float-card h3{font-size:1.05rem;color:var(--brand-2)}
+.float-card p{font-size:.9rem;margin:6px 0 14px}
+
+/* stats */
+.stats{padding:28px 0 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:#ffffff;color:#1d2050;border:1px solid oklch(88% .035 281);border-radius:20px;padding:26px 20px;text-align:center;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:2rem;font-weight:800;color:var(--brand)}
+.stat span{font-size:.92rem;color:#5a5e88;font-weight:600}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#ffffff;color:#1d2050;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card p{color:#5a5e88;font-size:.95rem;flex:1;margin-bottom:20px}
+.badge{width:48px;height:48px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card-foot span{font-weight:700;color:#5a5e88;font-size:.9rem}
+
+/* offer */
+.offer{background:linear-gradient(90deg,#e9fbf5,#dcf7ee);border:1px solid #bdeed8;border-radius:24px;padding:34px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.offer h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
+.offer p{color:#3d5a52;max-width:560px}
+.offer .eyebrow{color:#14806a}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#ffffff;color:#1d2050;border:1px solid oklch(88% .035 281);border-radius:22px;padding:30px}
+.step p{color:#5a5e88}.step b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;font-size:1.1rem;margin-bottom:16px}
+
+/* specialist */
+.doc{background:var(--surface);border:1px solid oklch(88% .035 281);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;box-shadow:var(--shadow)}
+.doc-photo{background:linear-gradient(160deg,#dfe3ff,#c7f4e4);display:grid;place-items:center;min-height:320px;color:var(--brand-2);font-weight:800;text-align:center;padding:20px}
+.doc-body{padding:38px 40px;display:flex;flex-direction:column}
+.doc-body .eyebrow{margin-bottom:6px}
+.doc-body h3{font-size:1.6rem;color:var(--ink)}
+.doc-body .role{color:var(--brand);font-weight:700;margin-bottom:14px}
+.doc-body ul{margin:0 0 22px 18px;color:var(--muted);display:grid;gap:4px}
+.doc-stats{display:flex;gap:30px;margin-bottom:24px;flex-wrap:wrap}
+.doc-stats strong{display:block;font-size:1.5rem;color:var(--brand)}
+.doc-stats span{font-size:.85rem;color:var(--muted);font-weight:600}
+.doc-body .btn{align-self:flex-start}
+
+/* reviews */
+.reviews .grid{grid-template-columns:repeat(4,1fr)}
+.review{background:#ffffff;color:#1d2050;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column}
+.stars{color:var(--brand);letter-spacing:2px;font-size:1rem;margin-bottom:12px}
+.review p{font-size:.95rem;flex:1;color:#1d2050}
+.review small{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:#5a5e88;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* training */
+.courses .grid{grid-template-columns:repeat(2,1fr)}
+.courses .card{flex-direction:row;gap:18px}
+.courses .badge{flex:none;margin:0}
+.courses .card p{margin-bottom:12px}
+.courses .card a{font-weight:700;color:var(--brand);text-decoration:none;font-size:.9rem}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+details{background:#ffffff;color:#1d2050;border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#1d2050}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:none;color:oklch(47% .22 273);display:grid;place-items:center;font-size:1.2rem;font-weight:800}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;font-size:.95rem;color:#5a5e88}
+.faq-wrap{text-align:center}
+.faq-wrap .head{margin-bottom:28px}
+
+/* booking */
+.book{background:linear-gradient(120deg,#4656e8,#3441c9 55%,#262f9c);border-radius:30px;padding:56px;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.book h2{color:#fff}
+.book p{color:rgba(255,255,255,.88);margin-top:10px}
+.book .eyebrow{color:var(--mint)}
+.slot{background:#fff;border-radius:22px;padding:26px;display:grid;gap:12px;color:var(--ink)}
+.slot label{font-size:.8rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+.slot select,.slot input{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#f8f9ff;color:var(--ink)}
+.slot .btn{justify-content:center;margin-top:6px}
+
+/* footer */
+footer{background:oklch(29% .152 275);color:#fff;padding:60px 0 28px;margin-top:80px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer .brand{color:#fff}
+footer .brand small{color:var(--mint)}
+footer p{color:rgba(255,255,255,.7);margin-top:12px;max-width:320px}
+footer h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none;color:rgba(255,255,255,.85);font-weight:600;font-size:.95rem}
+footer a:hover{color:var(--mint)}
+.legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem;color:rgba(255,255,255,.6)}
+
+/* floating whatsapp */
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;background:linear-gradient(90deg,var(--mint),var(--mint-2));color:#0f2a3c;padding:14px 20px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+
+#treatments .card,.courses .card,.review,details{border-color:oklch(88% .035 281)}
+#treatments .badge{background:oklch(94% .022 281)}
+.courses .badge{background:oklch(94% .022 281);color:oklch(47% .22 273)}
+#treatments .badge{color:oklch(47% .22 273)}
+@media (max-width:980px){
+  .hero-panel,.book,.doc{grid-template-columns:1fr}
+  .float-card{position:static;width:auto;margin-top:16px}
+  .nav ul{display:none}
+  .grid,.steps{grid-template-columns:1fr 1fr}
+  .reviews .grid{grid-template-columns:1fr 1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .hero-panel{padding:40px 24px}
+  .grid,.steps,.reviews .grid,.courses .grid{grid-template-columns:1fr}
+  .courses .card{flex-direction:column}
+  .book{padding:36px 24px}
+  .doc-body{padding:28px 24px}
+  .offer{padding:26px 24px}
+  footer .wrap{grid-template-columns:1fr}
+  .topbar .wrap{height:auto;padding:10px 22px}
+  section{padding:60px 0}
+}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.doc-card{background:#ffffff;border:1px solid oklch(88% .035 281);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.doc-img{aspect-ratio:4/4.4;background:linear-gradient(160deg,#dfe3ff,#c7f4e4);display:grid;place-items:center;color:oklch(47% .22 273);font-weight:800;text-align:center;font-size:.9rem;padding:16px}
+.doc-info{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;color:#1d2050}
+.doc-info .clinic{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:oklch(47% .22 273);margin-bottom:6px}
+.doc-info h3{font-size:1.1rem;color:#1d2050;margin-bottom:2px}
+.doc-info p{color:#5a5e88;font-size:.92rem;margin-bottom:16px}
+.doc-info .btn{margin-top:auto;justify-content:center;font-size:.88rem;padding:11px 16px}
+@media (max-width:980px){.team{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.team{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><span class="pill-mint">DHA-licensed clinic</span> &nbsp;Downtown Dubai, UAE</span>
+    <span><a href="tel:+971543339090">+971 54 333 9090</a><button class="copy" data-copy="+971 54 333 9090" aria-label="Copy phone number" title="Copy phone number"><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='13' height='13' rx='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg></button> &nbsp;·&nbsp; <a href="mailto:info@trustaclinic.ae">info@trustaclinic.ae</a><button class="copy" data-copy="info@trustaclinic.ae" aria-label="Copy email" title="Copy email"><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='13' height='13' rx='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg></button></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Trusta<small>Medical Center</small></a>
+    <ul>
+      <li><a href="#treatments">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#specialist">Specialist</a></li>
+      <li><a href="#courses">Training</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-brand btn-sm" href="book.html">Book appointment</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="hero-panel">
+      <div>
+        <span class="tag">Wellness &amp; Aesthetic Clinic · Downtown Dubai</span>
+        <h1>Aesthetic care, designed around you.</h1>
+        <p class="lead">Personalised aesthetics and regenerative medicine, delivered by dermatologists, plastic surgeons, nurses and wellness physicians. Every plan starts with listening.</p>
+        <div class="actions">
+          <a class="btn btn-mint" href="book.html">Book appointment →</a>
+          <a class="btn btn-white" href="#treatments">Price List</a>
+        </div>
+        <p class="hero-note"><span class="hero-note-ic"><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='#0f2a3c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6l8-3z'/><path d='M8.5 12l2.5 2.5 4.5-5'/></svg></span>Book online in 2 minutes, confirmed instantly</p>
+        <ul>
+          <li>Review of your skin type, history and goals</li>
+          <li>Clear options with the reasoning behind each one</li>
+          <li>Treatment guided by DHA-approved clinical guidelines</li>
+        </ul>
+      </div>
+      <div class="photo">
+        Clinic photo<br>(add image)
+        <div class="float-card">
+          <h3>Not sure where to start?</h3>
+          <p>Book a general consultation and we will recommend the right specialist.</p>
+          <a class="btn btn-brand btn-sm" href="book.html?visit=General%20consultation">Book consultation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><strong>45K+</strong><span>Patients treated</span></div>
+    <div class="stat"><strong>9</strong><span>Medical departments</span></div>
+    <div class="stat"><strong>DHA</strong><span>Licensed clinic</span></div>
+    <div class="stat"><strong>14</strong><span>Google reviews</span></div>
+  </div>
+</section>
+
+<section id="treatments">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Our services</span>
+      <h2>What can we help you with?</h2>
+      <p class="lead">From skin rejuvenation to surgery and mental wellness, our specialists work together so your plan stays coordinated.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z'/><path d='M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z'/></svg></div><h3>Skin &amp; Dermatology</h3><p>Botox, dermal fillers, laser treatments, microneedling, PRP and skin rejuvenation.</p><div class="card-foot"><span>Consultation first</span><a class="btn btn-brand btn-sm" href="book.html?visit=Skin%20%26%20Dermatology">Book now</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M14 4l6 6-8.5 8.5a2.1 2.1 0 0 1-3 0l-3-3a2.1 2.1 0 0 1 0-3z'/><path d='M4 20l4-4'/></svg></div><h3>Plastic Surgery</h3><p>Rhinoplasty, facelifts, liposuction, body contouring and breast procedures, planned with your surgeon.</p><div class="card-foot"><span>Consultation first</span><a class="btn btn-brand btn-sm" href="book.html?visit=Plastic%20Surgery">Book now</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='6' cy='6' r='3'/><circle cx='6' cy='18' r='3'/><path d='M8.1 8.1L20 20M8.1 15.9L20 4'/></svg></div><h3>Hair &amp; Beard Transplant</h3><p>Hair, beard and eyebrow transplant programmes with a clear plan and realistic results.</p><div class="card-foot"><span>Consultation first</span><a class="btn btn-brand btn-sm" href="book.html?visit=Hair%20%26%20Beard%20Transplant">Book now</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.7s-6.5 7-6.5 11.3a6.5 6.5 0 0 0 13 0C18.5 9.7 12 2.7 12 2.7z'/></svg></div><h3>Wellness</h3><p>IV therapy, ozone therapy, peptide and stem cell programmes for energy, recovery and longevity.</p><div class="card-foot"><span>Consultation first</span><a class="btn btn-brand btn-sm" href="book.html?visit=Wellness">Book now</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z'/></svg></div><h3>Women's Health</h3><p>Aesthetic and general gynaecology, pregnancy care, delivery and longevity health.</p><div class="card-foot"><span>Consultation first</span><a class="btn btn-brand btn-sm" href="book.html?visit=Women%27s%20Health">Book now</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8' r='4'/><path d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/></svg></div><h3>Psychiatry</h3><p>Confidential support for anxiety, mood, sleep, stress and trauma, with individual, couples and family therapy.</p><div class="card-foot"><span>Confidential</span><a class="btn btn-brand btn-sm" href="book.html?visit=Psychiatry">Book now</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M22 12h-4l-3 9L9 3l-3 9H2'/></svg></div><h3>Physiotherapy</h3><p>Sports injury rehabilitation, dry needling, lymphatic drainage, breathing work and posture correction.</p><div class="card-foot"><span>Consultation first</span><a class="btn btn-brand btn-sm" href="book.html?visit=Physiotherapy">Book now</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11'/></svg></div><h3>Orthopedics</h3><p>Joint, spine and sports injury care, from non-surgical treatment to hip, knee and shoulder surgery.</p><div class="card-foot"><span>Consultation first</span><a class="btn btn-brand btn-sm" href="book.html?visit=Orthopedics">Book now</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5c-1.5-1.5-4.5-2.5-6.5-1C4 5.5 4 8 4.6 10.5c.5 2 1 4.5 1.4 6.5.3 1.4 1.8 1.6 2.4.4.6-1.3.9-3 2.1-3s1.5 3 2.1 3 1-1.5 1.5-1.5 .9 1.5 1.5 1.5 1-.1 1.2-1.3c.3-2 .7-4.9 1.5-6.7C20 8 20 5.5 18.5 4c-2-1.4-5-.5-6.5 1z'/></svg></div><h3>Dental</h3><p>Teeth whitening, implants, Hollywood smile, ceramic restorations, aligners and cosmetic dentistry.</p><div class="card-foot"><span>Consultation first</span><a class="btn btn-brand btn-sm" href="book.html?visit=Dental">Book now</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="offer">
+      <div>
+        <span class="eyebrow">A good starting point</span>
+        <h2>Not sure what you need?</h2>
+        <p>Book a general consultation. Our team will listen, review your goals and point you to the right department.</p>
+      </div>
+      <a class="btn btn-brand" href="book.html?visit=General%20consultation">Book general consultation</a>
+    </div>
+  </div>
+</section>
+
+<section id="approach" style="background:#F2F3FD">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Our approach</span>
+      <h2>Thoughtful care from the first question to the last follow-up.</h2>
+      <p class="lead">No two patients are alike, so we never use a one-size-fits-all approach. Every decision is guided by your needs, goals and medical profile.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Consultation</h3><p>We assess your concerns, medical history and lifestyle before recommending anything.</p></div>
+      <div class="step"><b>2</b><h3>Personal plan</h3><p>You leave with a plan designed for you, including what to expect and what it costs.</p></div>
+      <div class="step"><b>3</b><h3>Treatment &amp; follow-up</h3><p>Performed with calibrated, professionally operated technology, then checked through recovery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="specialist">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Meet our specialists</span>
+      <h2>Experienced doctors who explain every step.</h2>
+    </div>
+    <div class="team">
+      <article class="doc-card">
+        <div class="doc-img">Doctor photo<br>(add image)</div>
+        <div class="doc-info">
+          <span class="clinic">Trusta Medical Center</span>
+          <h3>Dr. Amir Aminian</h3>
+          <p>Orthopedic Specialist</p>
+          <a class="btn btn-outline" href="book.html?visit=Orthopedics">Book with Dr. Aminian</a>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-img">Photo<br>(add image)</div>
+        <div class="doc-info">
+          <span class="clinic">Trusta Medical Center</span>
+          <h3>Dr. [Name]</h3>
+          <p>Dermatologist</p>
+          <a class="btn btn-outline" href="book.html?visit=Skin%20%26%20Dermatology">Book with Dr. [Name]</a>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-img">Photo<br>(add image)</div>
+        <div class="doc-info">
+          <span class="clinic">Trusta Medical Center</span>
+          <h3>Dr. [Name]</h3>
+          <p>Plastic Surgeon</p>
+          <a class="btn btn-outline" href="book.html?visit=Plastic%20Surgery">Book with Dr. [Name]</a>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-img">Photo<br>(add image)</div>
+        <div class="doc-info">
+          <span class="clinic">Trusta Medical Center</span>
+          <h3>Dr. [Name]</h3>
+          <p>Dentist</p>
+          <a class="btn btn-outline" href="book.html?visit=Dental">Book with Dr. [Name]</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" style="background:#F2F3FD">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Reviews</span>
+      <h2>What our patients say</h2>
+      <p class="lead">Summarised from recent Google reviews.</p>
+    </div>
+    <div class="grid">
+      <div class="review"><div class="stars">★★★★★</div><p>“Clean, modern and welcoming from the moment you arrive. The team makes you feel genuinely looked after.”</p><small>Google review</small></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“The doctors took time to explain everything, with transparent pricing and no pressure to add extra treatments.”</p><small>Google review</small></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Professional aesthetic team focused on natural results, with careful attention to safety at every step.”</p><small>Google review</small></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Everything was clearly explained before any decision was made. A trustworthy, comfortable medical centre.”</p><small>Google review</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="courses" class="courses">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Training programmes</span>
+      <h2>Learn from clinicians who practise every day.</h2>
+      <p class="lead">Courses for beauty therapists, nurses and doctors, built around hands-on practice, safety protocols and certification accepted across the GCC.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 21l6-6'/><path d='M9 15l8-8 2 2-8 8z'/><path d='M15 7l2-2 2 2-2 2'/></svg></div><div><h3>Microneedling Training</h3><p>Technique, treatment planning, contraindications, hygiene and aftercare.</p><a href="book.html">Enquire →</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M13 2L3 14h9l-1 8 10-12h-9l1-8z'/></svg></div><div><h3>Laser Technician Course</h3><p>Patient safety, skin analysis, laser protocols and confident device handling.</p><a href="book.html">Enquire →</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='9' r='3'/><circle cx='16' cy='7' r='2'/><circle cx='14' cy='16' r='4'/></svg></div><div><h3>HydraFacial Certification</h3><p>Certified HydraFacial protocol with live model practice and product training.</p><a href="book.html">Enquire →</a></div></article>
+      <article class="card"><div class="badge"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M22 9L12 4 2 9l10 5 10-5z'/><path d='M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5'/><path d='M22 9v6'/></svg></div><div><h3>Aesthetic Courses for Doctors</h3><p>Advanced aesthetic procedures to expand the skills of qualified medical professionals.</p><a href="book.html">Enquire →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:#F2F3FD">
+  <div class="wrap faq-wrap">
+    <div class="head">
+      <span class="eyebrow">Good to know</span>
+      <h2>Before you book an appointment</h2>
+      <p class="lead" style="margin:10px auto 0">Answers to the questions patients ask most often.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>How can I book an appointment?</summary><p>Book online through the form below, or call or WhatsApp us on +971 54 333 9090. Our team will help you find a suitable time quickly.</p></details>
+      <details><summary>Do I need a consultation before treatment?</summary><p>Yes. An initial consultation is required so our specialists can review your concerns and medical history and recommend suitable options.</p></details>
+      <details><summary>What safety and hygiene standards do you follow?</summary><p>All treatments follow Dubai Health Authority regulations and clinical guidelines. The clinic is sanitised before and after every appointment.</p></details>
+      <details><summary>Is Trusta DHA-licensed?</summary><p>Yes. The clinic is DHA-licensed, and every doctor holds a valid DHA licence.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="padding-top:0;background:#F2F3FD">
+  <div class="wrap">
+    <div class="book">
+      <div>
+        <span class="eyebrow">Book your slot</span>
+        <h2>Start with a clear plan.</h2>
+        <p>Choose a department and send your request. Our team will confirm a time that suits you and answer any questions first.</p>
+      </div>
+      <div class="slot">
+        <div><label for="dept">Department</label>
+          <select id="dept">
+            <option>General consultation / not sure</option>
+            <option>Skin &amp; Dermatology</option>
+            <option>Plastic Surgery</option>
+            <option>Hair &amp; Beard Transplant</option>
+            <option>Wellness</option>
+            <option>Women's Health</option>
+            <option>Psychiatry</option>
+            <option>Physiotherapy</option>
+            <option>Orthopedics</option>
+            <option>Dental</option>
+            <option>Training programmes</option>
+          </select>
+        </div>
+        <div><label for="name">Full name</label><input id="name" type="text" placeholder="Your name"></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" placeholder="+971"></div>
+        <a class="btn btn-brand" href="https://api.whatsapp.com/send/?phone=971543339090">Send request on WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top">Trusta<small>Medical Center</small></a>
+      <p>Personalised aesthetic, wellness and medical care in the heart of Downtown Dubai.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#treatments">Departments</a></li>
+        <li><a href="#specialist">Specialist</a></li>
+        <li><a href="#courses">Training</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+971543339090">+971 54 333 9090</a></li>
+        <li><a href="mailto:info@trustaclinic.ae">info@trustaclinic.ae</a></li>
+        <li><a href="https://www.instagram.com/trustamedicalcenter.ae/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61589164288443">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">© 2026 Trusta Medical Center · Downtown Dubai, UAE. All rights reserved.</div>
+</footer>
+
+<a class="wa" href="https://api.whatsapp.com/send/?phone=971543339090">WhatsApp us</a>
+
+<script>document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');try{navigator.clipboard.writeText(t).then(function(){b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1400)},function(){})}catch(e){}})});</script>
+</body>
+</html>

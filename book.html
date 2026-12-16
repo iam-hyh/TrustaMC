@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book an appointment | Trusta Medical Center</title>
+<meta name="description" content="Request an appointment at Trusta Medical Center in Downtown Dubai. Choose a visit, a time and send your request.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2050; --muted:#5a5e88; --brand:oklch(47% .22 273); --brand-2:#2f38b5;
+  --mint:#a6f5d9; --mint-2:#7fe8c4; --bg:#F8F8FE; --surface:#ffffff;
+  --soft:#e9ecfc; --line:oklch(88% .035 281); --soft-2:oklch(94% .022 281);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:800;line-height:1.2;color:var(--brand-2)}
+h1{font-size:clamp(1.8rem,3.4vw,2.4rem);margin-bottom:6px}
+h2{font-size:1.2rem;margin-bottom:4px}
+p{color:var(--muted)}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.eyebrow{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:800;margin-bottom:8px}
+
+/* header */
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:70px;gap:16px}
+.brand{font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--brand)}
+.brand small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.back{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--brand)}
+
+/* layout */
+.book{padding:40px 0 70px;display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:20px}
+.panel-head{margin-bottom:18px}
+.panel-head p{font-size:.95rem}
+.side{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.side h2{margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.92rem}
+.row span:first-child{color:var(--muted);font-weight:600}
+.row span:last-child{font-weight:700;text-align:right;color:var(--ink)}
+.perks{list-style:none;margin-top:18px;display:grid;gap:10px;font-size:.9rem;color:var(--muted)}
+.perks li::before{content:"✓ ";color:var(--brand);font-weight:800}
+
+/* hint */
+.hint{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.hint p{font-size:.92rem;color:var(--ink)}
+
+/* visit options */
+.visits{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opt{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--brand)}
+.opt[aria-checked="true"]{border-color:var(--brand);background:var(--soft-2);box-shadow:0 0 0 3px oklch(47% .22 273 / .12)}
+.opt strong{display:block;font-size:1rem;color:var(--ink)}
+.opt small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+
+/* date and time */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--brand)}
+textarea{resize:vertical;min-height:80px}
+.times{display:flex;flex-wrap:wrap;gap:10px}
+.time{font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.time:hover{border-color:var(--brand)}
+.time[aria-checked="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.note{font-size:.85rem;color:var(--muted);margin-top:12px}
+
+/* submit */
+.cta{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:15px 24px;border-radius:999px;text-decoration:none;font-weight:800;font-size:1rem;background:linear-gradient(90deg,var(--mint),var(--mint-2));color:#0f2a3c;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{box-shadow:0 10px 24px -14px rgba(28,33,80,.6)}
+.err{color:#b42340;font-size:.9rem;font-weight:700;display:none}
+.err.show{display:block}
+
+footer{text-align:center;padding:30px 0 40px;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:920px){
+  .book{grid-template-columns:1fr}
+  .side{position:static;order:-1}
+}
+@media (max-width:620px){
+  .visits,.fields{grid-template-columns:1fr}
+  .panel{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Trusta<small>Medical Center</small></a>
+    <a class="back" href="index.html">← Back to website</a>
+  </div>
+</header>
+
+<main class="wrap book" id="top">
+
+  <div>
+    <span class="eyebrow">Book online</span>
+    <h1>How can we help you?</h1>
+    <p style="margin-bottom:22px">Choose the closest match and we will connect you with the right specialist.</p>
+
+    <div class="hint">
+      <p><strong>Not sure what to book?</strong><br>Start with a general consultation and our team will recommend the next step.</p>
+      <button class="btn" style="padding:10px 18px;font-size:.9rem" type="button" data-pick="General consultation">Suggest a visit</button>
+    </div>
+
+    <section class="panel" aria-labelledby="h-visit">
+      <div class="panel-head">
+        <h2 id="h-visit">1. Choose a visit</h2>
+        <p>Pick one department. You can ask for a different one when we call you.</p>
+      </div>
+      <div class="visits" role="radiogroup" aria-label="Visit type">
+        <button class="opt" role="radio" aria-checked="false" data-visit="General consultation"><strong>General consultation</strong><small>Not sure yet? Start here</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Skin &amp; Dermatology"><strong>Skin &amp; Dermatology</strong><small>Botox, fillers, lasers, skin rejuvenation</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Plastic Surgery"><strong>Plastic Surgery</strong><small>Rhinoplasty, facelifts, body contouring</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Hair &amp; Beard Transplant"><strong>Hair &amp; Beard Transplant</strong><small>Hair, beard and eyebrow programmes</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Wellness"><strong>Wellness</strong><small>IV therapy, ozone, peptide programmes</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Women's Health"><strong>Women's Health</strong><small>Gynaecology, pregnancy care, longevity</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Psychiatry"><strong>Psychiatry</strong><small>Confidential support for mood, stress, sleep</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Physiotherapy"><strong>Physiotherapy</strong><small>Sports rehab, dry needling, posture</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Orthopedics"><strong>Orthopedics</strong><small>Joint, spine and sports injury care</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-visit="Dental"><strong>Dental</strong><small>Whitening, implants, aligners, cosmetics</small></button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-when">
+      <div class="panel-head">
+        <h2 id="h-when">2. Choose a day and time</h2>
+        <p>Pick your preferred time. Our team confirms availability before your visit.</p>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="date">Preferred date</label>
+          <input id="date" type="date">
+        </div>
+        <div>
+          <label for="branch">Location</label>
+          <select id="branch">
+            <option>Trusta Medical Center, Downtown Dubai</option>
+          </select>
+        </div>
+      </div>
+      <label>Preferred time</label>
+      <div class="times" role="radiogroup" aria-label="Preferred time">
+        <button class="time" role="radio" aria-checked="false" data-time="09:00">09:00</button>
+        <button class="time" role="radio" aria-checked="false" data-time="10:00">10:00</button>
+        <button class="time" role="radio" aria-checked="false" data-time="11:00">11:00</button>
+        <button class="time" role="radio" aria-checked="false" data-time="12:00">12:00</button>
+        <button class="time" role="radio" aria-checked="false" data-time="14:00">14:00</button>
+        <button class="time" role="radio" aria-checked="false" data-time="15:00">15:00</button>
+        <button class="time" role="radio" aria-checked="false" data-time="16:00">16:00</button>
+        <button class="time" role="radio" aria-checked="false" data-time="17:00">17:00</button>
+        <button class="time" role="radio" aria-checked="false" data-time="18:00">18:00</button>
+      </div>
+      <p class="note">Times are requests until we confirm them by phone or WhatsApp.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-you">
+      <div class="panel-head">
+        <h2 id="h-you">3. Your details</h2>
+        <p>We use these details only to confirm your visit.</p>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="Your name" autocomplete="name">
+        </div>
+        <div>
+          <label for="phone">Phone (WhatsApp)</label>
+          <input id="phone" type="tel" placeholder="+971" autocomplete="tel">
+        </div>
+      </div>
+      <div style="margin-bottom:18px">
+        <label for="email">Email (optional)</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div>
+        <label for="notes">Anything we should know? (optional)</label>
+        <textarea id="notes" placeholder="Describe your concern in a few words"></textarea>
+      </div>
+    </section>
+
+    <div class="cta">
+      <a class="btn" id="send" href="https://api.whatsapp.com/send/?phone=971543339090">Send booking request</a>
+      <p class="err" id="err">Please choose a visit, a date, a time, and enter your name and phone number.</p>
+      <p class="note" style="text-align:center">You will be asked to confirm on WhatsApp before anything is booked.</p>
+    </div>
+  </div>
+
+  <aside class="side" aria-label="Your visit summary">
+    <h2>Your visit</h2>
+    <div class="row"><span>Visit</span><span id="s-visit">Not chosen yet</span></div>
+    <div class="row"><span>Date</span><span id="s-date">Not chosen yet</span></div>
+    <div class="row"><span>Time</span><span id="s-time">Not chosen yet</span></div>
+    <div class="row"><span>Location</span><span>Downtown Dubai</span></div>
+    <div class="row"><span>Doctor</span><span>Matched by our team</span></div>
+    <div class="row"><span>Name</span><span id="s-name">Not entered</span></div>
+    <div class="row"><span>Phone</span><span id="s-phone">Not entered</span></div>
+    <ul class="perks">
+      <li>Choose a visit and a time that suits you</li>
+      <li>Our team confirms by phone or WhatsApp</li>
+      <li>Questions? Call +971 54 333 9090</li>
+    </ul>
+  </aside>
+
+</main>
+
+<footer>© 2026 Trusta Medical Center · Downtown Dubai, UAE</footer>
+
+<script>
+(function(){
+  var state={visit:'',time:'',date:''};
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return s}
+  function summary(){
+    $('s-visit').textContent=state.visit||'Not chosen yet';
+    $('s-time').textContent=state.time||'Not chosen yet';
+    $('s-date').textContent=state.date||'Not chosen yet';
+    $('s-name').textContent=$('name').value.trim()||'Not entered';
+    $('s-phone').textContent=$('phone').value.trim()||'Not entered';
+    var msg='Booking request\nVisit: '+(state.visit||'-')+'\nDate: '+(state.date||'-')+'\nTime: '+(state.time||'-')+'\nName: '+($('name').value.trim()||'-')+'\nPhone: '+($('phone').value.trim()||'-')+'\nEmail: '+($('email').value.trim()||'-')+'\nNotes: '+($('notes').value.trim()||'-');
+    $('send').href='https://api.whatsapp.com/send/?phone=971543339090&text='+encodeURIComponent(msg);
+  }
+  function pick(group,attr,el,key){
+    document.querySelectorAll(group).forEach(function(b){b.setAttribute('aria-checked','false')});
+    el.setAttribute('aria-checked','true');
+    state[key]=el.getAttribute(attr);
+    summary();
+  }
+  document.querySelectorAll('[data-visit]').forEach(function(b){
+    b.addEventListener('click',function(){pick('[data-visit]','data-visit',b,'visit')});
+  });
+  document.querySelectorAll('[data-time]').forEach(function(b){
+    b.addEventListener('click',function(){pick('[data-time]','data-time',b,'time')});
+  });
+  document.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var target=document.querySelector('[data-visit="'+b.getAttribute('data-pick')+'"]');
+      if(target){target.click();target.scrollIntoView({behavior:'smooth',block:'center'})}
+    });
+  });
+  $('date').addEventListener('change',function(){state.date=this.value?new Date(this.value).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'';summary()});
+  ['name','phone','email','notes'].forEach(function(id){$(id).addEventListener('input',summary)});
+  $('send').addEventListener('click',function(e){
+    summary();
+    var ok=state.visit&&state.date&&state.time&&$('name').value.trim()&&$('phone').value.trim();
+    if(!ok){e.preventDefault();$('err').classList.add('show')}else{$('err').classList.remove('show')}
+  });
+  var q=new URLSearchParams(location.search).get('visit');
+  if(q){document.querySelectorAll('[data-visit]').forEach(function(b){if(b.getAttribute('data-visit')===q){b.click();setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'center'})},50)}})}
+  summary();
+})();
+</script>
+
+</body>
+</html>
