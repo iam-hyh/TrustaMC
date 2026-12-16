@@ -67,7 +67,7 @@ header.nav{position:sticky;top:0;z-index:20;background:#F2F3FD;border-bottom:1px
 
 /* hero */
 .hero{padding:28px 0 0}
-.hero-panel{background:linear-gradient(120deg,#4656e8 0%,#3441c9 55%,#262f9c 100%);border-radius:30px;padding:64px 56px;color:#fff;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+.hero-panel{background:linear-gradient(120deg,#4656e8 0%,#3441c9 55%,#262f9c 100%);border-radius:30px;padding:64px 56px 110px;color:#fff;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;overflow:hidden}
 .hero-panel::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.06)}
 .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
 .hero h1{color:#fff}
@@ -78,7 +78,7 @@ header.nav{position:sticky;top:0;z-index:20;background:#F2F3FD;border-bottom:1px
 .hero li::before{content:"✓ ";color:var(--mint);font-weight:800}
 .photo{position:relative;aspect-ratio:4/4.2;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:700;text-align:center;padding:20px}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;border-radius:24px;display:block}
-.float-card{position:absolute;left:-28px;bottom:28px;background:#fff;color:var(--ink);border-radius:20px;padding:22px 24px;width:270px;box-shadow:0 24px 50px -22px rgba(10,15,60,.55)}
+.float-card{position:absolute;left:-28px;bottom:-90px;background:#fff;color:var(--ink);border-radius:20px;padding:22px 24px;width:270px;box-shadow:0 24px 50px -22px rgba(10,15,60,.55)}
 .float-card h3{font-size:1.05rem;color:var(--brand-2)}
 .float-card p{font-size:.9rem;margin:6px 0 14px}
 
@@ -178,6 +178,7 @@ footer a:hover{color:var(--mint)}
 #treatments .badge{color:oklch(47% .22 273)}
 @media (max-width:980px){
   .hero-panel,.book,.doc{grid-template-columns:1fr}
+  .hero-panel{padding-bottom:64px}
   .float-card{position:static;width:auto;margin-top:16px}
   .nav ul{display:none}
   .grid,.steps{grid-template-columns:1fr 1fr}
@@ -329,39 +330,35 @@ footer a:hover{color:var(--mint)}
     </div>
     <div class="team">
       <article class="doc-card">
-        <img class="doc-img" src="assets/Doctor_01.jpeg" alt="Dr. Amir Aminian">
+        <img class="doc-img" src="assets/Doctor_01.jpeg" alt="Dr. Karim Nasser">
         <div class="doc-info">
-          <span class="clinic">Trusta Medical Center</span>
-          <h3>Dr. Amir Aminian</h3>
+          <h3>Dr. Karim Nasser</h3>
           <p>Orthopedic Specialist</p>
-          <a class="btn btn-outline" href="book.html?visit=Orthopedics">Book with Dr. Aminian</a>
+          <a class="btn btn-outline" href="book.html?visit=Orthopedics">Book with Dr. Karim Nasser</a>
         </div>
       </article>
       <article class="doc-card">
         <img class="doc-img" src="assets/Doctor_04.jpeg" alt="Dermatologist">
         <div class="doc-info">
-          <span class="clinic">Trusta Medical Center</span>
-          <h3>Dr. [Name]</h3>
+          <h3>Dr. Lina Haddad</h3>
           <p>Dermatologist</p>
-          <a class="btn btn-outline" href="book.html?visit=Skin%20%26%20Dermatology">Book with Dr. [Name]</a>
+          <a class="btn btn-outline" href="book.html?visit=Skin%20%26%20Dermatology">Book with Dr. Lina Haddad</a>
         </div>
       </article>
       <article class="doc-card">
         <img class="doc-img" src="assets/Doctor_02.jpeg" alt="Plastic surgeon">
         <div class="doc-info">
-          <span class="clinic">Trusta Medical Center</span>
-          <h3>Dr. [Name]</h3>
+          <h3>Dr. Omar Rahman</h3>
           <p>Plastic Surgeon</p>
-          <a class="btn btn-outline" href="book.html?visit=Plastic%20Surgery">Book with Dr. [Name]</a>
+          <a class="btn btn-outline" href="book.html?visit=Plastic%20Surgery">Book with Dr. Omar Rahman</a>
         </div>
       </article>
       <article class="doc-card">
         <img class="doc-img" src="assets/Doctor_03.jpeg" alt="Dr. Amina">
         <div class="doc-info">
-          <span class="clinic">Trusta Medical Center</span>
-          <h3>Dr. Amina</h3>
+          <h3>Dr. Amina Yusuf</h3>
           <p>Dentist</p>
-          <a class="btn btn-outline" href="book.html?visit=Dental">Book with Dr. Amina</a>
+          <a class="btn btn-outline" href="book.html?visit=Dental">Book with Dr. Amina Yusuf</a>
         </div>
       </article>
     </div>
